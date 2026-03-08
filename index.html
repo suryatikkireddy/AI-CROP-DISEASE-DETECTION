@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AgroDoctor AI - స్మార్ట్ పంట వ్యాధి గుర్తింపు</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts for Telugu support -->
+    <link href="https://fonts.googleapis.com/css2?family=Gautami&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-card">
+            <div class="logo-container">
+                <div class="app-name">AgroDoctor AI</div>
+                <div class="tagline">రైతుల కోసం స్మార్ట్ పంట సంరక్షణ</div>
+            </div>
+        </header>
+
+        <!-- Main Home View -->
+        <div id="home-view" class="view active">
+            <div class="nav-grid">
+                <div class="nav-item" onclick="app.switchView('detection-view')">
+                    <i class="fas fa-camera"></i>
+                    <span class="telugu">ఫోటో తీయండి</span>
+                    <span>Take Photo</span>
+                </div>
+                <div class="nav-item" onclick="app.switchView('upload-view')">
+                    <i class="fas fa-images"></i>
+                    <span class="telugu">గ్యాలరీ నుండి</span>
+                    <span>Gallery</span>
+                </div>
+                <div class="nav-item" onclick="app.switchView('library-view')">
+                    <i class="fas fa-book-open"></i>
+                    <span class="telugu">వ్యాధుల సమాచారం</span>
+                    <span>Disease Library</span>
+                </div>
+                <div class="nav-item" onclick="app.switchView('weather-view')">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <span class="telugu">వాతావరణం</span>
+                    <span>Weather</span>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h2 class="telugu"><i class="fas fa-lightbulb" style="color: var(--accent);"></i> నేటి సలహా</h2>
+                <p class="telugu">వరి పంటలో నీటి నిల్వను తగ్గించండి. దోమ పోటు వచ్చే అవకాశం ఉంది.</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 8px;">Reduce water stagnation in
+                    Paddy to prevent pests.</p>
+            </div>
+
+            <button class="btn btn-secondary" onclick="app.talkToExpert()">
+                <i class="fas fa-user-md"></i>
+                <span class="telugu">వ్యవసాయ నిపుణుడితో మాట్లాడండి</span>
+            </button>
+        </div>
+
+        <!-- Detection View -->
+        <div id="detection-view" class="view">
+            <div class="card glass-card">
+                <button class="btn btn-secondary" onclick="app.goBack()" style="margin-bottom: 20px; width: auto;">
+                    <i class="fas fa-arrow-left"></i> వెనక్కి
+                </button>
+                <h2 class="telugu">పంట ఫోటో తీయండి</h2>
+                <div id="camera-container"
+                    style="width: 100%; height: 300px; background: var(--primary-light); border-radius: var(--radius-md); margin: 24px 0; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--primary);">
+                    <i class="fas fa-camera" style="font-size: 4rem; color: var(--primary);"></i>
+                </div>
+                <button class="btn btn-primary" onclick="detection.analyze()">
+                    విశ్లేషించండి (Analyze)
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Result View -->
+        <div id="result-view" class="view">
+            <div class="card glass-card">
+                <h2 class="telugu">విశ్లేషణ ఫలితం (Result)</h2>
+                <div id="result-content">
+                    <!-- Dynamic Content -->
+                </div>
+                <button class="btn btn-primary" style="margin-top: 24px;" onclick="app.switchView('home-view')">
+                    పూర్తయింది (Done)
+                </button>
+            </div>
+        </div>
+
+        <!-- Library View -->
+        <div id="library-view" class="view">
+            <button class="btn btn-secondary" onclick="app.goBack()" style="margin-bottom: 20px; width: auto;">
+                <i class="fas fa-arrow-left"></i> వెనక్కి
+            </button>
+            <h2 class="telugu">వ్యాధుల సమాచారం</h2>
+            <div id="library-list">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+
+        <!-- Weather View -->
+        <div id="weather-view" class="view">
+            <button class="btn btn-secondary" onclick="app.goBack()" style="margin-bottom: 20px; width: auto;">
+                <i class="fas fa-arrow-left"></i> వెనక్కి
+            </button>
+            <h2 class="telugu">వాతావరణ నివేదిక</h2>
+            <div class="card glass-card text-center">
+                <i class="fas fa-sun" style="font-size: 4rem; color: var(--accent); margin-bottom: 16px;"></i>
+                <div style="font-size: 3rem; font-weight: 800; color: var(--text-main);">32°C</div>
+                <p class="telugu" style="font-weight: 600;">ఎండగా ఉంటుంది (Sunny Day)</p>
+                <div style="margin: 24px 0; height: 1px; background: rgba(0,0,0,0.05);"></div>
+                <p class="telugu" style="color: var(--text-muted);">రాబోయే 3 రోజుల్లో వర్షం సూచన లేదు.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Voice Assistant Button -->
+    <button class="btn-voice" id="voice-btn" onclick="voice.toggle()">
+        <i class="fas fa-microphone"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/backend-simulator.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/detection.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
